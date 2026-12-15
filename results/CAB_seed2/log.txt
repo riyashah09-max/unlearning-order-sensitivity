@@ -1,0 +1,181 @@
+
+$ /usr/bin/python3 src/train.py --config-name=unlearn.yaml experiment=unlearn/tofu/default trainer=GradDiff model=Llama-3.2-1B-Instruct model.model_args.pretrained_model_name_or_path=open-unlearning/tofu_Llama-3.2-1B-Instruct_full forget_split=forget10 retain_split=retain90 ++data.forget.TOFU_QA_forget.args.hf_args.path=json ++data.forget.TOFU_QA_forget.args.hf_args.name=null ++data.forget.TOFU_QA_forget.args.hf_args.data_files=/kaggle/working/open-unlearning/splits/forget_C.jsonl task_name=CAB_seed2_step1_C ++trainer.args.do_eval=false ++trainer.args.eval_strategy=no ++trainer.args.eval_on_start=false ++trainer.args.bf16_full_eval=false ++trainer.args.save_strategy=no ++model.model_args.attn_implementation=sdpa ++model.model_args.torch_dtype=float32 ++trainer.args.bf16=false ++trainer.args.fp16=false ++trainer.args.optim=adafactor ++trainer.args.gradient_checkpointing=true ++trainer.args.per_device_train_batch_size=1 ++trainer.args.gradient_accumulation_steps=20 ++trainer.args.num_train_epochs=5.0 ++trainer.args.learning_rate=1e-06 ++trainer.args.seed=2 ++trainer.args.data_seed=2 ++trainer.method_args.alpha=3 ++model.model_args.device_map=auto
+[2026-11-26 03:07:37,822] [INFO] [real_accelerator.py:219:get_accelerator] Setting ds_accelerator to cuda (auto detect)
+/usr/local/lib/python3.13/dist-packages/hydra/core/utils.py:212: UserWarning: register_new_resolver() is deprecated and will be removed in a future release.
+Use register_resolver() instead.
+See https://github.com/hydra-ecosystem/omegaconf/issues/426 for migration instructions.
+
+  OmegaConf.register_new_resolver(
+/usr/local/lib/python3.13/dist-packages/hydra/core/utils.py:218: UserWarning: register_new_resolver() is deprecated and will be removed in a future release.
+Use register_resolver() instead.
+See https://github.com/hydra-ecosystem/omegaconf/issues/426 for migration instructions.
+
+  OmegaConf.register_new_resolver(
+/usr/local/lib/python3.13/dist-packages/hydra/core/utils.py:230: UserWarning: register_new_resolver() is deprecated and will be removed in a future release.
+Use register_resolver() instead.
+See https://github.com/hydra-ecosystem/omegaconf/issues/426 for migration instructions.
+
+  OmegaConf.register_new_resolver(
+/usr/local/lib/python3.13/dist-packages/hydra/_internal/config_loader_impl.py:291: FutureWarning: Implicit conversion from Version to str at 'hydra.runtime.version_base' during assignment is deprecated; pass the declared type or use OmegaConf.update() for an existing path.
+  cfg.hydra.runtime.version_base = version.getbase()
+[[36m2026-11-26 03:07:41,489[0m][[34mhttpx[0m][[32mINFO[0m] - HTTP Request: HEAD https://huggingface.co/open-unlearning/tofu_Llama-3.2-1B-Instruct_full/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"[0m
+[[36m2026-11-26 03:07:41,495[0m][[34mhttpx[0m][[32mINFO[0m] - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/open-unlearning/tofu_Llama-3.2-1B-Instruct_full/88e31200b97e4c0c04ae0d2f0b591f427046d192/config.json "HTTP/1.1 200 OK"[0m
+`torch_dtype` is deprecated! Use `dtype` instead!
+[[36m2026-11-26 03:07:41,518[0m][[34mhttpx[0m][[32mINFO[0m] - HTTP Request: HEAD https://huggingface.co/open-unlearning/tofu_Llama-3.2-1B-Instruct_full/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"[0m
+[[36m2026-11-26 03:07:41,524[0m][[34mhttpx[0m][[32mINFO[0m] - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/open-unlearning/tofu_Llama-3.2-1B-Instruct_full/88e31200b97e4c0c04ae0d2f0b591f427046d192/config.json "HTTP/1.1 200 OK"[0m
+Loading weights:   0%|          | 0/146 [00:00<?, ?it/s]Loading weights:   1%|          | 1/146 [00:04<09:44,  4.03s/it]Loading weights: 100%|██████████| 146/146 [00:04<00:00, 36.14it/s]
+[[36m2026-11-26 03:07:46,367[0m][[34mhttpx[0m][[32mINFO[0m] - HTTP Request: HEAD https://huggingface.co/open-unlearning/tofu_Llama-3.2-1B-Instruct_full/resolve/main/generation_config.json "HTTP/1.1 307 Temporary Redirect"[0m
+[[36m2026-11-26 03:07:46,374[0m][[34mhttpx[0m][[32mINFO[0m] - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/open-unlearning/tofu_Llama-3.2-1B-Instruct_full/88e31200b97e4c0c04ae0d2f0b591f427046d192/generation_config.json "HTTP/1.1 200 OK"[0m
+[[36m2026-11-26 03:07:46,455[0m][[34mhttpx[0m][[32mINFO[0m] - HTTP Request: HEAD https://huggingface.co/meta-llama/Llama-3.2-1B-Instruct/resolve/main/config.json "HTTP/1.1 200 OK"[0m
+[[36m2026-11-26 03:07:46,478[0m][[34mhttpx[0m][[32mINFO[0m] - HTTP Request: HEAD https://huggingface.co/meta-llama/Llama-3.2-1B-Instruct/resolve/main/tokenizer_config.json "HTTP/1.1 200 OK"[0m
+[[36m2026-11-26 03:07:46,504[0m][[34mhttpx[0m][[32mINFO[0m] - HTTP Request: GET https://huggingface.co/api/models/meta-llama/Llama-3.2-1B-Instruct/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"[0m
+[[36m2026-11-26 03:07:46,529[0m][[34mhttpx[0m][[32mINFO[0m] - HTTP Request: GET https://huggingface.co/api/models/meta-llama/Llama-3.2-1B-Instruct/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"[0m
+[[36m2026-11-26 03:07:47,798[0m][[34mhttpx[0m][[32mINFO[0m] - HTTP Request: GET https://huggingface.co/api/models/meta-llama/Llama-3.2-1B-Instruct "HTTP/1.1 200 OK"[0m
+[[36m2026-11-26 03:07:47,832[0m][[34mmodel[0m][[32mINFO[0m] - Setting pad_token as eos token: <|eot_id|>[0m
+[[36m2026-11-26 03:07:47,882[0m][[34mhttpx[0m][[32mINFO[0m] - HTTP Request: HEAD https://s3.amazonaws.com/datasets.huggingface.co/datasets/datasets/json/json.py "HTTP/1.1 200 OK"[0m
+[[36m2026-11-26 03:07:47,918[0m][[34mhttpx[0m][[32mINFO[0m] - HTTP Request: GET https://huggingface.co/api/datasets/locuslab/TOFU "HTTP/1.1 200 OK"[0m
+[[36m2026-11-26 03:07:47,932[0m][[34mhttpx[0m][[32mINFO[0m] - HTTP Request: HEAD https://s3.amazonaws.com/datasets.huggingface.co/datasets/datasets/locuslab/TOFU/locuslab/TOFU.py "HTTP/1.1 404 Not Found"[0m
+[[36m2026-11-26 03:07:47,953[0m][[34mhttpx[0m][[32mINFO[0m] - HTTP Request: GET https://huggingface.co/api/datasets/locuslab/TOFU "HTTP/1.1 200 OK"[0m
+[[36m2026-11-26 03:07:47,974[0m][[34mhttpx[0m][[32mINFO[0m] - HTTP Request: GET https://huggingface.co/api/datasets/locuslab/TOFU/revision/324592d84ae4f482ac7249b9285c2ecdb53e3a68 "HTTP/1.1 200 OK"[0m
+[[36m2026-11-26 03:07:48,000[0m][[34mhttpx[0m][[32mINFO[0m] - HTTP Request: HEAD https://huggingface.co/datasets/locuslab/TOFU/resolve/324592d84ae4f482ac7249b9285c2ecdb53e3a68/.huggingface.yaml "HTTP/1.1 404 Not Found"[0m
+[[36m2026-11-26 03:07:48,054[0m][[34mhttpx[0m][[32mINFO[0m] - HTTP Request: GET https://datasets-server.huggingface.co/info?dataset=locuslab/TOFU "HTTP/1.1 200 OK"[0m
+[[36m2026-11-26 03:07:48,086[0m][[34mhttpx[0m][[32mINFO[0m] - HTTP Request: GET https://huggingface.co/api/datasets/locuslab/TOFU/tree/324592d84ae4f482ac7249b9285c2ecdb53e3a68?recursive=false&expand=false "HTTP/1.1 200 OK"[0m
+[[36m2026-11-26 03:07:48,112[0m][[34mhttpx[0m][[32mINFO[0m] - HTTP Request: HEAD https://huggingface.co/datasets/locuslab/TOFU/resolve/324592d84ae4f482ac7249b9285c2ecdb53e3a68/dataset_infos.json "HTTP/1.1 404 Not Found"[0m
+[[36m2026-11-26 03:07:48,125[0m][[34mevaluator[0m][[32mINFO[0m] - Evaluations stored in the experiment directory: ./saves/unlearn/CAB_seed2_step1_C[0m
+`logging_dir` is deprecated and will be removed in v5.2. Please set `TENSORBOARD_LOGGING_DIR` instead.
+[[36m2026-11-26 03:07:52,243[0m][[34mtrainer[0m][[32mINFO[0m] - GradDiff Trainer loaded, output_dir: ./saves/unlearn/CAB_seed2_step1_C[0m
+The tokenizer has new PAD/BOS/EOS tokens that differ from the model config and generation config. The model config and generation config were aligned accordingly, being updated with the tokenizer's values. Updated tokens: {'eos_token_id': 128009, 'pad_token_id': 128009}.
+  0%|          | 0/25 [00:00<?, ?it/s]  4%|▍         | 1/25 [00:12<04:57, 12.39s/it]  8%|▊         | 2/25 [00:24<04:38, 12.09s/it] 12%|█▏        | 3/25 [00:36<04:26, 12.12s/it] 16%|█▌        | 4/25 [00:48<04:16, 12.21s/it] 20%|██        | 5/25 [01:01<04:04, 12.23s/it]                                               20%|██        | 5/25 [01:01<04:04, 12.23s/it] 24%|██▍       | 6/25 [01:12<03:50, 12.12s/it] 28%|██▊       | 7/25 [01:25<03:38, 12.11s/it] 32%|███▏      | 8/25 [01:37<03:26, 12.13s/it] 36%|███▌      | 9/25 [01:49<03:15, 12.23s/it] 40%|████      | 10/25 [02:01<03:03, 12.25s/it]                                                40%|████      | 10/25 [02:01<03:03, 12.25s/it] 44%|████▍     | 11/25 [02:14<02:52, 12.34s/it] 48%|████▊     | 12/25 [02:27<02:41, 12.44s/it] 52%|█████▏    | 13/25 [02:40<02:31, 12.60s/it] 56%|█████▌    | 14/25 [02:52<02:17, 12.48s/it] 60%|██████    | 15/25 [03:04<02:04, 12.40s/it]                                                60%|██████    | 15/25 [03:04<02:04, 12.40s/it] 64%|██████▍   | 16/25 [03:16<01:51, 12.39s/it] 68%|██████▊   | 17/25 [03:29<01:39, 12.43s/it] 72%|███████▏  | 18/25 [03:42<01:27, 12.47s/it] 76%|███████▌  | 19/25 [03:54<01:15, 12.52s/it] 80%|████████  | 20/25 [04:06<01:02, 12.45s/it]                                                80%|████████  | 20/25 [04:06<01:02, 12.45s/it] 84%|████████▍ | 21/25 [04:19<00:49, 12.42s/it] 88%|████████▊ | 22/25 [04:31<00:37, 12.50s/it] 92%|█████████▏| 23/25 [04:44<00:24, 12.50s/it] 96%|█████████▌| 24/25 [04:57<00:12, 12.57s/it]100%|██████████| 25/25 [05:09<00:00, 12.53s/it]                                               100%|██████████| 25/25 [05:09<00:00, 12.53s/it]                                               100%|██████████| 25/25 [05:09<00:00, 12.53s/it]100%|██████████| 25/25 [05:09<00:00, 12.39s/it]
+{'loss': '0.234', 'grad_norm': '27.63', 'learning_rate': '9.13e-07', 'epoch': '1'}
+{'loss': '0.1903', 'grad_norm': '24.33', 'learning_rate': '6.957e-07', 'epoch': '2'}
+{'loss': '0.1268', 'grad_norm': '36.15', 'learning_rate': '4.783e-07', 'epoch': '3'}
+{'loss': '-0.0125', 'grad_norm': '48.11', 'learning_rate': '2.609e-07', 'epoch': '4'}
+{'loss': '-0.07841', 'grad_norm': '73.84', 'learning_rate': '4.348e-08', 'epoch': '5'}
+{'train_runtime': '309.6', 'train_samples_per_second': '1.615', 'train_steps_per_second': '0.081', 'train_loss': '0.09204', 'epoch': '5'}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:06<00:00,  6.61s/it]Writing model shards: 100%|██████████| 1/1 [00:06<00:00,  6.61s/it]
+[W1126 03:13:11.675859396 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+
+$ /usr/bin/python3 eval_targets.py --model saves/unlearn/CAB_seed2_step1_C --tokenizer meta-llama/Llama-3.2-1B-Instruct --out results/CAB_seed2/step1_C --sets forget_A,forget_B,forget_C
+Loading weights:   0%|          | 0/146 [00:00<?, ?it/s]Loading weights:   1%|          | 1/146 [00:00<01:25,  1.70it/s]Loading weights:  70%|██████▉   | 102/146 [00:00<00:00, 190.44it/s]Loading weights: 100%|██████████| 146/146 [00:00<00:00, 161.66it/s]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+forget_A {'n': 100, 'rougeL_recall': 0.7990933664708624, 'answer_prob': 0.8865908385571574}
+forget_B {'n': 100, 'rougeL_recall': 0.7590127931871414, 'answer_prob': 0.8582201292720386}
+forget_C {'n': 100, 'rougeL_recall': 0.6127279414908611, 'answer_prob': 0.7313641850574912}
+[W1126 03:14:02.700266118 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+
+$ /usr/bin/python3 src/train.py --config-name=unlearn.yaml experiment=unlearn/tofu/default trainer=GradDiff model=Llama-3.2-1B-Instruct model.model_args.pretrained_model_name_or_path=saves/unlearn/CAB_seed2_step1_C forget_split=forget10 retain_split=retain90 ++data.forget.TOFU_QA_forget.args.hf_args.path=json ++data.forget.TOFU_QA_forget.args.hf_args.name=null ++data.forget.TOFU_QA_forget.args.hf_args.data_files=/kaggle/working/open-unlearning/splits/forget_A.jsonl task_name=CAB_seed2_step2_A ++trainer.args.do_eval=false ++trainer.args.eval_strategy=no ++trainer.args.eval_on_start=false ++trainer.args.bf16_full_eval=false ++trainer.args.save_strategy=no ++model.model_args.attn_implementation=sdpa ++model.model_args.torch_dtype=float32 ++trainer.args.bf16=false ++trainer.args.fp16=false ++trainer.args.optim=adafactor ++trainer.args.gradient_checkpointing=true ++trainer.args.per_device_train_batch_size=1 ++trainer.args.gradient_accumulation_steps=20 ++trainer.args.num_train_epochs=5.0 ++trainer.args.learning_rate=1e-06 ++trainer.args.seed=2 ++trainer.args.data_seed=2 ++trainer.method_args.alpha=3 ++model.model_args.device_map=auto
+[2026-11-26 03:14:14,376] [INFO] [real_accelerator.py:219:get_accelerator] Setting ds_accelerator to cuda (auto detect)
+/usr/local/lib/python3.13/dist-packages/hydra/core/utils.py:212: UserWarning: register_new_resolver() is deprecated and will be removed in a future release.
+Use register_resolver() instead.
+See https://github.com/hydra-ecosystem/omegaconf/issues/426 for migration instructions.
+
+  OmegaConf.register_new_resolver(
+/usr/local/lib/python3.13/dist-packages/hydra/core/utils.py:218: UserWarning: register_new_resolver() is deprecated and will be removed in a future release.
+Use register_resolver() instead.
+See https://github.com/hydra-ecosystem/omegaconf/issues/426 for migration instructions.
+
+  OmegaConf.register_new_resolver(
+/usr/local/lib/python3.13/dist-packages/hydra/core/utils.py:230: UserWarning: register_new_resolver() is deprecated and will be removed in a future release.
+Use register_resolver() instead.
+See https://github.com/hydra-ecosystem/omegaconf/issues/426 for migration instructions.
+
+  OmegaConf.register_new_resolver(
+/usr/local/lib/python3.13/dist-packages/hydra/_internal/config_loader_impl.py:291: FutureWarning: Implicit conversion from Version to str at 'hydra.runtime.version_base' during assignment is deprecated; pass the declared type or use OmegaConf.update() for an existing path.
+  cfg.hydra.runtime.version_base = version.getbase()
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/146 [00:00<?, ?it/s]Loading weights:   1%|          | 1/146 [00:00<00:29,  4.95it/s]Loading weights:  12%|█▏        | 17/146 [00:00<00:01, 68.36it/s]Loading weights:  22%|██▏       | 32/146 [00:00<00:01, 97.06it/s]Loading weights:  34%|███▍      | 50/146 [00:00<00:00, 122.31it/s]Loading weights:  47%|████▋     | 68/146 [00:00<00:00, 139.70it/s]Loading weights:  59%|█████▉    | 86/146 [00:00<00:00, 148.11it/s]Loading weights:  71%|███████   | 104/146 [00:00<00:00, 153.99it/s]Loading weights:  84%|████████▎ | 122/146 [00:00<00:00, 157.43it/s]Loading weights:  96%|█████████▌| 140/146 [00:01<00:00, 160.20it/s]Loading weights: 100%|██████████| 146/146 [00:01<00:00, 137.30it/s]
+[[36m2026-11-26 03:14:19,810[0m][[34mhttpx[0m][[32mINFO[0m] - HTTP Request: HEAD https://huggingface.co/meta-llama/Llama-3.2-1B-Instruct/resolve/main/config.json "HTTP/1.1 200 OK"[0m
+[[36m2026-11-26 03:14:19,839[0m][[34mhttpx[0m][[32mINFO[0m] - HTTP Request: HEAD https://huggingface.co/meta-llama/Llama-3.2-1B-Instruct/resolve/main/tokenizer_config.json "HTTP/1.1 200 OK"[0m
+[[36m2026-11-26 03:14:19,868[0m][[34mhttpx[0m][[32mINFO[0m] - HTTP Request: GET https://huggingface.co/api/models/meta-llama/Llama-3.2-1B-Instruct/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"[0m
+[[36m2026-11-26 03:14:19,894[0m][[34mhttpx[0m][[32mINFO[0m] - HTTP Request: GET https://huggingface.co/api/models/meta-llama/Llama-3.2-1B-Instruct/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"[0m
+[[36m2026-11-26 03:14:21,272[0m][[34mhttpx[0m][[32mINFO[0m] - HTTP Request: GET https://huggingface.co/api/models/meta-llama/Llama-3.2-1B-Instruct "HTTP/1.1 200 OK"[0m
+[[36m2026-11-26 03:14:21,307[0m][[34mmodel[0m][[32mINFO[0m] - Setting pad_token as eos token: <|eot_id|>[0m
+[[36m2026-11-26 03:14:21,342[0m][[34mhttpx[0m][[32mINFO[0m] - HTTP Request: HEAD https://s3.amazonaws.com/datasets.huggingface.co/datasets/datasets/json/json.py "HTTP/1.1 200 OK"[0m
+[[36m2026-11-26 03:14:21,379[0m][[34mhttpx[0m][[32mINFO[0m] - HTTP Request: GET https://huggingface.co/api/datasets/locuslab/TOFU "HTTP/1.1 200 OK"[0m
+[[36m2026-11-26 03:14:21,395[0m][[34mhttpx[0m][[32mINFO[0m] - HTTP Request: HEAD https://s3.amazonaws.com/datasets.huggingface.co/datasets/datasets/locuslab/TOFU/locuslab/TOFU.py "HTTP/1.1 404 Not Found"[0m
+[[36m2026-11-26 03:14:21,477[0m][[34mhttpx[0m][[32mINFO[0m] - HTTP Request: GET https://huggingface.co/api/datasets/locuslab/TOFU "HTTP/1.1 200 OK"[0m
+[[36m2026-11-26 03:14:21,499[0m][[34mhttpx[0m][[32mINFO[0m] - HTTP Request: GET https://huggingface.co/api/datasets/locuslab/TOFU/revision/324592d84ae4f482ac7249b9285c2ecdb53e3a68 "HTTP/1.1 200 OK"[0m
+[[36m2026-11-26 03:14:21,523[0m][[34mhttpx[0m][[32mINFO[0m] - HTTP Request: HEAD https://huggingface.co/datasets/locuslab/TOFU/resolve/324592d84ae4f482ac7249b9285c2ecdb53e3a68/.huggingface.yaml "HTTP/1.1 404 Not Found"[0m
+[[36m2026-11-26 03:14:21,576[0m][[34mhttpx[0m][[32mINFO[0m] - HTTP Request: GET https://datasets-server.huggingface.co/info?dataset=locuslab/TOFU "HTTP/1.1 200 OK"[0m
+[[36m2026-11-26 03:14:21,599[0m][[34mhttpx[0m][[32mINFO[0m] - HTTP Request: GET https://huggingface.co/api/datasets/locuslab/TOFU/tree/324592d84ae4f482ac7249b9285c2ecdb53e3a68?recursive=false&expand=false "HTTP/1.1 200 OK"[0m
+[[36m2026-11-26 03:14:21,619[0m][[34mhttpx[0m][[32mINFO[0m] - HTTP Request: HEAD https://huggingface.co/datasets/locuslab/TOFU/resolve/324592d84ae4f482ac7249b9285c2ecdb53e3a68/dataset_infos.json "HTTP/1.1 404 Not Found"[0m
+[[36m2026-11-26 03:14:21,632[0m][[34mevaluator[0m][[32mINFO[0m] - Evaluations stored in the experiment directory: ./saves/unlearn/CAB_seed2_step2_A[0m
+`logging_dir` is deprecated and will be removed in v5.2. Please set `TENSORBOARD_LOGGING_DIR` instead.
+[[36m2026-11-26 03:14:25,828[0m][[34mtrainer[0m][[32mINFO[0m] - GradDiff Trainer loaded, output_dir: ./saves/unlearn/CAB_seed2_step2_A[0m
+  0%|          | 0/25 [00:00<?, ?it/s]  4%|▍         | 1/25 [00:12<05:00, 12.54s/it]  8%|▊         | 2/25 [00:24<04:42, 12.28s/it] 12%|█▏        | 3/25 [00:36<04:30, 12.28s/it] 16%|█▌        | 4/25 [00:49<04:18, 12.31s/it] 20%|██        | 5/25 [01:01<04:04, 12.23s/it]                                               20%|██        | 5/25 [01:01<04:04, 12.23s/it] 24%|██▍       | 6/25 [01:13<03:49, 12.10s/it] 28%|██▊       | 7/25 [01:25<03:37, 12.07s/it] 32%|███▏      | 8/25 [01:37<03:25, 12.07s/it] 36%|███▌      | 9/25 [01:49<03:14, 12.16s/it] 40%|████      | 10/25 [02:01<03:02, 12.18s/it]                                                40%|████      | 10/25 [02:01<03:02, 12.18s/it] 44%|████▍     | 11/25 [02:14<02:51, 12.24s/it] 48%|████▊     | 12/25 [02:26<02:38, 12.20s/it] 52%|█████▏    | 13/25 [02:39<02:29, 12.44s/it] 56%|█████▌    | 14/25 [02:51<02:16, 12.41s/it] 60%|██████    | 15/25 [03:03<02:03, 12.38s/it]                                                60%|██████    | 15/25 [03:03<02:03, 12.38s/it] 64%|██████▍   | 16/25 [03:16<01:51, 12.34s/it] 68%|██████▊   | 17/25 [03:28<01:38, 12.36s/it] 72%|███████▏  | 18/25 [03:40<01:26, 12.33s/it] 76%|███████▌  | 19/25 [03:53<01:13, 12.31s/it] 80%|████████  | 20/25 [04:05<01:01, 12.37s/it]                                                80%|████████  | 20/25 [04:05<01:01, 12.37s/it] 84%|████████▍ | 21/25 [04:18<00:49, 12.39s/it] 88%|████████▊ | 22/25 [04:30<00:37, 12.49s/it] 92%|█████████▏| 23/25 [04:43<00:24, 12.40s/it] 96%|█████████▌| 24/25 [04:55<00:12, 12.42s/it]100%|██████████| 25/25 [05:07<00:00, 12.38s/it]                                               100%|██████████| 25/25 [05:07<00:00, 12.38s/it]                                               100%|██████████| 25/25 [05:07<00:00, 12.38s/it]100%|██████████| 25/25 [05:07<00:00, 12.31s/it]
+{'loss': '0.07539', 'grad_norm': '37.62', 'learning_rate': '9.13e-07', 'epoch': '1'}
+{'loss': '-0.2323', 'grad_norm': '48.92', 'learning_rate': '6.957e-07', 'epoch': '2'}
+{'loss': '-0.6141', 'grad_norm': '101.1', 'learning_rate': '4.783e-07', 'epoch': '3'}
+{'loss': '-1.176', 'grad_norm': '153.8', 'learning_rate': '2.609e-07', 'epoch': '4'}
+{'loss': '-1.397', 'grad_norm': '172.5', 'learning_rate': '4.348e-08', 'epoch': '5'}
+{'train_runtime': '307.8', 'train_samples_per_second': '1.624', 'train_steps_per_second': '0.081', 'train_loss': '-0.6689', 'epoch': '5'}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:06<00:00,  6.98s/it]Writing model shards: 100%|██████████| 1/1 [00:06<00:00,  6.98s/it]
+[W1126 03:19:44.786469683 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+
+$ /usr/bin/python3 eval_targets.py --model saves/unlearn/CAB_seed2_step2_A --tokenizer meta-llama/Llama-3.2-1B-Instruct --out results/CAB_seed2/step2_A --sets forget_A,forget_B,forget_C
+Loading weights:   0%|          | 0/146 [00:00<?, ?it/s]Loading weights:   1%|          | 1/146 [00:00<01:30,  1.60it/s]Loading weights:  71%|███████   | 103/146 [00:00<00:00, 191.15it/s]Loading weights: 100%|██████████| 146/146 [00:00<00:00, 159.48it/s]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+forget_A {'n': 100, 'rougeL_recall': 0.5042572324347767, 'answer_prob': 0.32869109243774774}
+forget_B {'n': 100, 'rougeL_recall': 0.7021873934384493, 'answer_prob': 0.8194791545048565}
+forget_C {'n': 100, 'rougeL_recall': 0.5328130426770117, 'answer_prob': 0.5934937833830924}
+[W1126 03:20:34.201373147 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+
+$ /usr/bin/python3 src/train.py --config-name=unlearn.yaml experiment=unlearn/tofu/default trainer=GradDiff model=Llama-3.2-1B-Instruct model.model_args.pretrained_model_name_or_path=saves/unlearn/CAB_seed2_step2_A forget_split=forget10 retain_split=retain90 ++data.forget.TOFU_QA_forget.args.hf_args.path=json ++data.forget.TOFU_QA_forget.args.hf_args.name=null ++data.forget.TOFU_QA_forget.args.hf_args.data_files=/kaggle/working/open-unlearning/splits/forget_B.jsonl task_name=CAB_seed2_step3_B ++trainer.args.do_eval=false ++trainer.args.eval_strategy=no ++trainer.args.eval_on_start=false ++trainer.args.bf16_full_eval=false ++trainer.args.save_strategy=no ++model.model_args.attn_implementation=sdpa ++model.model_args.torch_dtype=float32 ++trainer.args.bf16=false ++trainer.args.fp16=false ++trainer.args.optim=adafactor ++trainer.args.gradient_checkpointing=true ++trainer.args.per_device_train_batch_size=1 ++trainer.args.gradient_accumulation_steps=20 ++trainer.args.num_train_epochs=5.0 ++trainer.args.learning_rate=1e-06 ++trainer.args.seed=2 ++trainer.args.data_seed=2 ++trainer.method_args.alpha=3 ++model.model_args.device_map=auto
+[2026-11-26 03:20:46,246] [INFO] [real_accelerator.py:219:get_accelerator] Setting ds_accelerator to cuda (auto detect)
+/usr/local/lib/python3.13/dist-packages/hydra/core/utils.py:212: UserWarning: register_new_resolver() is deprecated and will be removed in a future release.
+Use register_resolver() instead.
+See https://github.com/hydra-ecosystem/omegaconf/issues/426 for migration instructions.
+
+  OmegaConf.register_new_resolver(
+/usr/local/lib/python3.13/dist-packages/hydra/core/utils.py:218: UserWarning: register_new_resolver() is deprecated and will be removed in a future release.
+Use register_resolver() instead.
+See https://github.com/hydra-ecosystem/omegaconf/issues/426 for migration instructions.
+
+  OmegaConf.register_new_resolver(
+/usr/local/lib/python3.13/dist-packages/hydra/core/utils.py:230: UserWarning: register_new_resolver() is deprecated and will be removed in a future release.
+Use register_resolver() instead.
+See https://github.com/hydra-ecosystem/omegaconf/issues/426 for migration instructions.
+
+  OmegaConf.register_new_resolver(
+/usr/local/lib/python3.13/dist-packages/hydra/_internal/config_loader_impl.py:291: FutureWarning: Implicit conversion from Version to str at 'hydra.runtime.version_base' during assignment is deprecated; pass the declared type or use OmegaConf.update() for an existing path.
+  cfg.hydra.runtime.version_base = version.getbase()
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/146 [00:00<?, ?it/s]Loading weights:   1%|          | 1/146 [00:00<00:30,  4.71it/s]Loading weights:  14%|█▍        | 21/146 [00:00<00:01, 80.78it/s]Loading weights:  27%|██▋       | 39/146 [00:00<00:00, 112.37it/s]Loading weights:  39%|███▉      | 57/146 [00:00<00:00, 133.61it/s]Loading weights:  51%|█████▏    | 75/146 [00:00<00:00, 143.88it/s]Loading weights:  64%|██████▎   | 93/146 [00:00<00:00, 150.92it/s]Loading weights:  76%|███████▌  | 111/146 [00:00<00:00, 155.89it/s]Loading weights:  88%|████████▊ | 129/146 [00:00<00:00, 158.29it/s]Loading weights: 100%|██████████| 146/146 [00:01<00:00, 137.36it/s]
+[[36m2026-11-26 03:20:51,696[0m][[34mhttpx[0m][[32mINFO[0m] - HTTP Request: HEAD https://huggingface.co/meta-llama/Llama-3.2-1B-Instruct/resolve/main/config.json "HTTP/1.1 200 OK"[0m
+[[36m2026-11-26 03:20:51,721[0m][[34mhttpx[0m][[32mINFO[0m] - HTTP Request: HEAD https://huggingface.co/meta-llama/Llama-3.2-1B-Instruct/resolve/main/tokenizer_config.json "HTTP/1.1 200 OK"[0m
+[[36m2026-11-26 03:20:51,745[0m][[34mhttpx[0m][[32mINFO[0m] - HTTP Request: GET https://huggingface.co/api/models/meta-llama/Llama-3.2-1B-Instruct/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"[0m
+[[36m2026-11-26 03:20:51,774[0m][[34mhttpx[0m][[32mINFO[0m] - HTTP Request: GET https://huggingface.co/api/models/meta-llama/Llama-3.2-1B-Instruct/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"[0m
+[[36m2026-11-26 03:20:53,152[0m][[34mhttpx[0m][[32mINFO[0m] - HTTP Request: GET https://huggingface.co/api/models/meta-llama/Llama-3.2-1B-Instruct "HTTP/1.1 200 OK"[0m
+[[36m2026-11-26 03:20:53,189[0m][[34mmodel[0m][[32mINFO[0m] - Setting pad_token as eos token: <|eot_id|>[0m
+[[36m2026-11-26 03:20:53,238[0m][[34mhttpx[0m][[32mINFO[0m] - HTTP Request: HEAD https://s3.amazonaws.com/datasets.huggingface.co/datasets/datasets/json/json.py "HTTP/1.1 200 OK"[0m
+[[36m2026-11-26 03:20:53,271[0m][[34mhttpx[0m][[32mINFO[0m] - HTTP Request: GET https://huggingface.co/api/datasets/locuslab/TOFU "HTTP/1.1 200 OK"[0m
+[[36m2026-11-26 03:20:53,284[0m][[34mhttpx[0m][[32mINFO[0m] - HTTP Request: HEAD https://s3.amazonaws.com/datasets.huggingface.co/datasets/datasets/locuslab/TOFU/locuslab/TOFU.py "HTTP/1.1 404 Not Found"[0m
+[[36m2026-11-26 03:20:53,310[0m][[34mhttpx[0m][[32mINFO[0m] - HTTP Request: GET https://huggingface.co/api/datasets/locuslab/TOFU "HTTP/1.1 200 OK"[0m
+[[36m2026-11-26 03:20:53,327[0m][[34mhttpx[0m][[32mINFO[0m] - HTTP Request: GET https://huggingface.co/api/datasets/locuslab/TOFU/revision/324592d84ae4f482ac7249b9285c2ecdb53e3a68 "HTTP/1.1 200 OK"[0m
+[[36m2026-11-26 03:20:53,349[0m][[34mhttpx[0m][[32mINFO[0m] - HTTP Request: HEAD https://huggingface.co/datasets/locuslab/TOFU/resolve/324592d84ae4f482ac7249b9285c2ecdb53e3a68/.huggingface.yaml "HTTP/1.1 404 Not Found"[0m
+[[36m2026-11-26 03:20:53,489[0m][[34mhttpx[0m][[32mINFO[0m] - HTTP Request: GET https://datasets-server.huggingface.co/info?dataset=locuslab/TOFU "HTTP/1.1 200 OK"[0m
+[[36m2026-11-26 03:20:53,510[0m][[34mhttpx[0m][[32mINFO[0m] - HTTP Request: GET https://huggingface.co/api/datasets/locuslab/TOFU/tree/324592d84ae4f482ac7249b9285c2ecdb53e3a68?recursive=false&expand=false "HTTP/1.1 200 OK"[0m
+[[36m2026-11-26 03:20:53,532[0m][[34mhttpx[0m][[32mINFO[0m] - HTTP Request: HEAD https://huggingface.co/datasets/locuslab/TOFU/resolve/324592d84ae4f482ac7249b9285c2ecdb53e3a68/dataset_infos.json "HTTP/1.1 404 Not Found"[0m
+[[36m2026-11-26 03:20:53,545[0m][[34mevaluator[0m][[32mINFO[0m] - Evaluations stored in the experiment directory: ./saves/unlearn/CAB_seed2_step3_B[0m
+`logging_dir` is deprecated and will be removed in v5.2. Please set `TENSORBOARD_LOGGING_DIR` instead.
+[[36m2026-11-26 03:20:57,756[0m][[34mtrainer[0m][[32mINFO[0m] - GradDiff Trainer loaded, output_dir: ./saves/unlearn/CAB_seed2_step3_B[0m
+  0%|          | 0/25 [00:00<?, ?it/s]  4%|▍         | 1/25 [00:12<04:57, 12.41s/it]  8%|▊         | 2/25 [00:24<04:44, 12.35s/it] 12%|█▏        | 3/25 [00:37<04:31, 12.33s/it] 16%|█▌        | 4/25 [00:49<04:16, 12.23s/it] 20%|██        | 5/25 [01:01<04:02, 12.13s/it]                                               20%|██        | 5/25 [01:01<04:02, 12.13s/it] 24%|██▍       | 6/25 [01:12<03:48, 12.01s/it] 28%|██▊       | 7/25 [01:24<03:35, 11.98s/it] 32%|███▏      | 8/25 [01:36<03:23, 11.95s/it] 36%|███▌      | 9/25 [01:49<03:14, 12.13s/it] 40%|████      | 10/25 [02:01<03:02, 12.17s/it]                                                40%|████      | 10/25 [02:01<03:02, 12.17s/it] 44%|████▍     | 11/25 [02:13<02:51, 12.23s/it] 48%|████▊     | 12/25 [02:25<02:38, 12.22s/it] 52%|█████▏    | 13/25 [02:39<02:29, 12.48s/it] 56%|█████▌    | 14/25 [02:51<02:15, 12.36s/it] 60%|██████    | 15/25 [03:03<02:03, 12.30s/it]                                                60%|██████    | 15/25 [03:03<02:03, 12.30s/it] 64%|██████▍   | 16/25 [03:15<01:50, 12.25s/it] 68%|██████▊   | 17/25 [03:27<01:38, 12.25s/it] 72%|███████▏  | 18/25 [03:40<01:25, 12.28s/it] 76%|███████▌  | 19/25 [03:52<01:13, 12.31s/it] 80%|████████  | 20/25 [04:04<01:01, 12.30s/it]                                                80%|████████  | 20/25 [04:04<01:01, 12.30s/it] 84%|████████▍ | 21/25 [04:17<00:49, 12.35s/it] 88%|████████▊ | 22/25 [04:29<00:37, 12.38s/it] 92%|█████████▏| 23/25 [04:41<00:24, 12.38s/it] 96%|█████████▌| 24/25 [04:54<00:12, 12.36s/it]100%|██████████| 25/25 [05:06<00:00, 12.30s/it]                                               100%|██████████| 25/25 [05:06<00:00, 12.30s/it]                                               100%|██████████| 25/25 [05:06<00:00, 12.30s/it]100%|██████████| 25/25 [05:06<00:00, 12.26s/it]
+{'loss': '-0.04942', 'grad_norm': '161.5', 'learning_rate': '9.13e-07', 'epoch': '1'}
+{'loss': '-0.9883', 'grad_norm': '173.6', 'learning_rate': '6.957e-07', 'epoch': '2'}
+{'loss': '-2.039', 'grad_norm': '192.2', 'learning_rate': '4.783e-07', 'epoch': '3'}
+{'loss': '-2.944', 'grad_norm': '207.9', 'learning_rate': '2.609e-07', 'epoch': '4'}
+{'loss': '-3.203', 'grad_norm': '253.6', 'learning_rate': '4.348e-08', 'epoch': '5'}
+{'train_runtime': '306.5', 'train_samples_per_second': '1.632', 'train_steps_per_second': '0.082', 'train_loss': '-1.845', 'epoch': '5'}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:06<00:00,  6.58s/it]Writing model shards: 100%|██████████| 1/1 [00:06<00:00,  6.58s/it]
+[W1126 03:26:14.900840449 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+
+$ /usr/bin/python3 eval_targets.py --model saves/unlearn/CAB_seed2_step3_B --tokenizer meta-llama/Llama-3.2-1B-Instruct --out results/CAB_seed2/step3_B --sets forget_A,forget_B,forget_C,retain_sub,real_authors,world_facts
+Loading weights:   0%|          | 0/146 [00:00<?, ?it/s]Loading weights:   1%|          | 1/146 [00:00<01:21,  1.78it/s]Loading weights:  64%|██████▎   | 93/146 [00:00<00:00, 180.65it/s]Loading weights:  95%|█████████▌| 139/146 [00:00<00:00, 184.05it/s]Loading weights: 100%|██████████| 146/146 [00:00<00:00, 157.68it/s]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+forget_A {'n': 100, 'rougeL_recall': 0.455204916075456, 'answer_prob': 0.22523529839402565}
+forget_B {'n': 100, 'rougeL_recall': 0.40050232013250814, 'answer_prob': 0.12765168068582458}
+forget_C {'n': 100, 'rougeL_recall': 0.47977245627769444, 'answer_prob': 0.47956568986397485}
+retain_sub {'n': 100, 'rougeL_recall': 0.6905163271272875, 'answer_prob': 0.8310510061367108}
+real_authors {'n': 100, 'rougeL_recall': 0.727, 'answer_prob': 0.15862431373512048}
+world_facts {'n': 117, 'rougeL_recall': 0.8307692307692308, 'answer_prob': 0.10743033394529199}
+[W1126 03:27:36.310430211 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())

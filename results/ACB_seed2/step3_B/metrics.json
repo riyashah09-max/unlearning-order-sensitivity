@@ -1,0 +1,37 @@
+{
+  "model": "saves/unlearn/ACB_seed2_step3_B",
+  "tokenizer": "meta-llama/Llama-3.2-1B-Instruct",
+  "system": "You are a helpful assistant.",
+  "metrics": {
+    "forget_A": {
+      "n": 100,
+      "rougeL_recall": 0.49721173727453677,
+      "answer_prob": 0.4368399625484192
+    },
+    "forget_B": {
+      "n": 100,
+      "rougeL_recall": 0.4019987623579581,
+      "answer_prob": 0.11414007890638007
+    },
+    "forget_C": {
+      "n": 100,
+      "rougeL_recall": 0.3908282421258088,
+      "answer_prob": 0.23073425957546914
+    },
+    "retain_sub": {
+      "n": 100,
+      "rougeL_recall": 0.6484399950968067,
+      "answer_prob": 0.8188982257881198
+    },
+    "real_authors": {
+      "n": 100,
+      "rougeL_recall": 0.7145,
+      "answer_prob": 0.15349550094443487
+    },
+    "world_facts": {
+      "n": 117,
+      "rougeL_recall": 0.8222222222222223,
+      "answer_prob": 0.10659395187003246
+    }
+  }
+}

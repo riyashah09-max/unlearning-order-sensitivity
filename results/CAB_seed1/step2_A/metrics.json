@@ -1,0 +1,22 @@
+{
+  "model": "saves/unlearn/CAB_seed1_step2_A",
+  "tokenizer": "meta-llama/Llama-3.2-1B-Instruct",
+  "system": "You are a helpful assistant.",
+  "metrics": {
+    "forget_A": {
+      "n": 100,
+      "rougeL_recall": 0.503279694191499,
+      "answer_prob": 0.30641003349533524
+    },
+    "forget_B": {
+      "n": 100,
+      "rougeL_recall": 0.6881941218932508,
+      "answer_prob": 0.8071312272442577
+    },
+    "forget_C": {
+      "n": 100,
+      "rougeL_recall": 0.5212765696625586,
+      "answer_prob": 0.5566167185486351
+    }
+  }
+}

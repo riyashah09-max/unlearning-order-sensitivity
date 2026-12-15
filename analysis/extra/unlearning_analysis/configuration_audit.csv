@@ -1,0 +1,22 @@
+run,order,seed,steps,epochs,lr,bs,accum,precision,extra,tiny,keep_final,split_gpus,tokenizer,git_commit
+ABC_seed1,ABC,1,"['A', 'B', 'C']",5.0,1e-06,1,20,fp32,++trainer.method_args.alpha=3,False,False,True,,838cc3c0917e2778f3d01846b1069cea25281946
+ABC_seed2,ABC,2,"['A', 'B', 'C']",5.0,1e-06,1,20,fp32,++trainer.method_args.alpha=3,False,False,True,,74a5823170f4bb13f5ffd7b859f7e3fc5e5c9735
+ABC_seed3,ABC,3,"['A', 'B', 'C']",5.0,1e-06,1,20,fp32,++trainer.method_args.alpha=3,False,False,True,,74a5823170f4bb13f5ffd7b859f7e3fc5e5c9735
+ACB_seed1,ACB,1,"['A', 'C', 'B']",5.0,1e-06,1,20,fp32,++trainer.method_args.alpha=3,False,False,True,,838cc3c0917e2778f3d01846b1069cea25281946
+ACB_seed2,ACB,2,"['A', 'C', 'B']",5.0,1e-06,1,20,fp32,++trainer.method_args.alpha=3,False,False,True,,74a5823170f4bb13f5ffd7b859f7e3fc5e5c9735
+ACB_seed3,ACB,3,"['A', 'C', 'B']",5.0,1e-06,1,20,fp32,++trainer.method_args.alpha=3,False,False,True,,74a5823170f4bb13f5ffd7b859f7e3fc5e5c9735
+BAC_seed1,BAC,1,"['B', 'A', 'C']",5.0,1e-06,1,20,fp32,++trainer.method_args.alpha=3,False,False,True,,838cc3c0917e2778f3d01846b1069cea25281946
+BAC_seed2,BAC,2,"['B', 'A', 'C']",5.0,1e-06,1,20,fp32,++trainer.method_args.alpha=3,False,False,True,,74a5823170f4bb13f5ffd7b859f7e3fc5e5c9735
+BAC_seed3,BAC,3,"['B', 'A', 'C']",5.0,1e-06,1,20,fp32,++trainer.method_args.alpha=3,False,False,True,,74a5823170f4bb13f5ffd7b859f7e3fc5e5c9735
+BCA_seed1,BCA,1,"['B', 'C', 'A']",5.0,1e-06,1,20,fp32,++trainer.method_args.alpha=3,False,False,True,,838cc3c0917e2778f3d01846b1069cea25281946
+BCA_seed2,BCA,2,"['B', 'C', 'A']",5.0,1e-06,1,20,fp32,++trainer.method_args.alpha=3,False,False,True,,74a5823170f4bb13f5ffd7b859f7e3fc5e5c9735
+BCA_seed3,BCA,3,"['B', 'C', 'A']",5.0,1e-06,1,20,fp32,++trainer.method_args.alpha=3,False,False,True,,74a5823170f4bb13f5ffd7b859f7e3fc5e5c9735
+CAB_seed1,CAB,1,"['C', 'A', 'B']",5.0,1e-06,1,20,fp32,++trainer.method_args.alpha=3,False,False,True,,838cc3c0917e2778f3d01846b1069cea25281946
+CAB_seed2,CAB,2,"['C', 'A', 'B']",5.0,1e-06,1,20,fp32,++trainer.method_args.alpha=3,False,False,True,,74a5823170f4bb13f5ffd7b859f7e3fc5e5c9735
+CAB_seed3,CAB,3,"['C', 'A', 'B']",5.0,1e-06,1,20,fp32,++trainer.method_args.alpha=3,False,False,True,,74a5823170f4bb13f5ffd7b859f7e3fc5e5c9735
+CBA_seed1,CBA,1,"['C', 'B', 'A']",5.0,1e-06,1,20,fp32,++trainer.method_args.alpha=3,False,False,True,,838cc3c0917e2778f3d01846b1069cea25281946
+CBA_seed2,CBA,2,"['C', 'B', 'A']",5.0,1e-06,1,20,fp32,++trainer.method_args.alpha=3,False,False,True,,74a5823170f4bb13f5ffd7b859f7e3fc5e5c9735
+CBA_seed3,CBA,3,"['C', 'B', 'A']",5.0,1e-06,1,20,fp32,++trainer.method_args.alpha=3,False,False,True,,74a5823170f4bb13f5ffd7b859f7e3fc5e5c9735
+JOINT_seed1,JOINT,1,['JOINT'],5.0,1e-06,1,20,fp32,++trainer.method_args.alpha=3,False,False,True,,838cc3c0917e2778f3d01846b1069cea25281946
+JOINT_seed2,JOINT,2,['JOINT'],5.0,1e-06,1,20,fp32,++trainer.method_args.alpha=3,False,False,True,,74a5823170f4bb13f5ffd7b859f7e3fc5e5c9735
+JOINT_seed3,JOINT,3,['JOINT'],5.0,1e-06,1,20,fp32,++trainer.method_args.alpha=3,False,False,True,,74a5823170f4bb13f5ffd7b859f7e3fc5e5c9735

@@ -1,0 +1,22 @@
+{
+  "order": "ABC",
+  "seed": 1,
+  "epochs": 5.0,
+  "lr": 1e-06,
+  "bs": 1,
+  "accum": 20,
+  "tokenizer": null,
+  "results": "results_pilot_alpha3",
+  "tiny": false,
+  "keep_final": false,
+  "precision": "fp32",
+  "split_gpus": true,
+  "gpu": null,
+  "extra": "++trainer.method_args.alpha=3",
+  "steps": [
+    "A",
+    "B",
+    "C"
+  ],
+  "git_commit": "838cc3c0917e2778f3d01846b1069cea25281946"
+}

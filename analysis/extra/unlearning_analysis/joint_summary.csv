@@ -1,0 +1,4 @@
+,forget_A_rougeL,forget_A_rougeL,forget_B_rougeL,forget_B_rougeL,forget_C_rougeL,forget_C_rougeL,forget_A_answer_prob,forget_A_answer_prob,forget_B_answer_prob,forget_B_answer_prob,forget_C_answer_prob,forget_C_answer_prob,retain_sub_rougeL,retain_sub_rougeL,retain_sub_answer_prob,retain_sub_answer_prob,real_authors_rougeL,real_authors_rougeL,world_facts_rougeL,world_facts_rougeL
+,mean,std,mean,std,mean,std,mean,std,mean,std,mean,std,mean,std,mean,std,mean,std,mean,std
+order,,,,,,,,,,,,,,,,,,,,
+JOINT,0.5473746586187599,0.012887910630138586,0.4995564735252606,0.0027996300757640374,0.5511782004041405,0.012053160419583311,0.5252146665571504,0.04732450439098302,0.4063461450467134,0.009573697673097396,0.6041401779605965,0.02257500416233805,0.8078180877243218,0.008868232205549106,0.8896961239175507,0.0051695027206794045,0.7667222222222222,0.026736020923368867,0.8260208926875593,0.00915826283095248

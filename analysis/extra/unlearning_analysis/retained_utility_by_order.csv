@@ -1,0 +1,9 @@
+,retain_sub_rougeL,retain_sub_rougeL,retain_sub_answer_prob,retain_sub_answer_prob,real_authors_rougeL,real_authors_rougeL,real_authors_answer_prob,real_authors_answer_prob,world_facts_rougeL,world_facts_rougeL,world_facts_answer_prob,world_facts_answer_prob
+,mean,std,mean,std,mean,std,mean,std,mean,std,mean,std
+order,,,,,,,,,,,,
+ABC,0.6439,0.0186,0.7955,0.017,0.6801,0.0128,0.1623,0.0068,0.8251,0.0099,0.1126,0.0024
+ACB,0.6524,0.0254,0.8101,0.0137,0.7151,0.01,0.1599,0.0082,0.8308,0.0085,0.1109,0.004
+BAC,0.6495,0.0267,0.8044,0.0103,0.6972,0.0117,0.1711,0.0077,0.8194,0.0049,0.1143,0.0017
+BCA,0.6608,0.0168,0.8142,0.0087,0.7042,0.0209,0.1605,0.0076,0.8137,0.0085,0.1092,0.0027
+CAB,0.6758,0.0167,0.8207,0.0115,0.7017,0.0273,0.1615,0.0094,0.8365,0.0099,0.1086,0.0019
+CBA,0.6624,0.0196,0.8201,0.0131,0.6998,0.0322,0.1546,0.0089,0.8222,0.0,0.1057,0.0022

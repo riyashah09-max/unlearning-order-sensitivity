@@ -1,0 +1,22 @@
+run,order_matches,seed_matches,steps_match,actual_order,actual_seed,actual_steps
+ABC_seed1,True,True,True,ABC,1,"['A', 'B', 'C']"
+ABC_seed2,True,True,True,ABC,2,"['A', 'B', 'C']"
+ABC_seed3,True,True,True,ABC,3,"['A', 'B', 'C']"
+ACB_seed1,True,True,True,ACB,1,"['A', 'C', 'B']"
+ACB_seed2,True,True,True,ACB,2,"['A', 'C', 'B']"
+ACB_seed3,True,True,True,ACB,3,"['A', 'C', 'B']"
+BAC_seed1,True,True,True,BAC,1,"['B', 'A', 'C']"
+BAC_seed2,True,True,True,BAC,2,"['B', 'A', 'C']"
+BAC_seed3,True,True,True,BAC,3,"['B', 'A', 'C']"
+BCA_seed1,True,True,True,BCA,1,"['B', 'C', 'A']"
+BCA_seed2,True,True,True,BCA,2,"['B', 'C', 'A']"
+BCA_seed3,True,True,True,BCA,3,"['B', 'C', 'A']"
+CAB_seed1,True,True,True,CAB,1,"['C', 'A', 'B']"
+CAB_seed2,True,True,True,CAB,2,"['C', 'A', 'B']"
+CAB_seed3,True,True,True,CAB,3,"['C', 'A', 'B']"
+CBA_seed1,True,True,True,CBA,1,"['C', 'B', 'A']"
+CBA_seed2,True,True,True,CBA,2,"['C', 'B', 'A']"
+CBA_seed3,True,True,True,CBA,3,"['C', 'B', 'A']"
+JOINT_seed1,True,True,False,JOINT,1,['JOINT']
+JOINT_seed2,True,True,False,JOINT,2,['JOINT']
+JOINT_seed3,True,True,False,JOINT,3,['JOINT']

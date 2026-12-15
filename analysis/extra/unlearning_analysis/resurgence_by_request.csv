@@ -1,0 +1,4 @@
+request,eligible_cases,rouge_increase_cases,probability_increase_cases,above_own_rouge_cases,above_own_prob_cases,mean_final_rougeL,mean_final_probability
+A,12,0,0,0,0,0.4735525624512294,0.3171393050766065
+B,12,0,0,0,0,0.45006868619903556,0.2721561319765781
+C,12,0,0,0,0,0.43937675105130597,0.35138833362325456

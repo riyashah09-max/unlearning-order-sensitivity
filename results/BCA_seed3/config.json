@@ -1,0 +1,22 @@
+{
+  "order": "BCA",
+  "seed": 3,
+  "epochs": 5.0,
+  "lr": 1e-06,
+  "bs": 1,
+  "accum": 20,
+  "tokenizer": null,
+  "results": "results",
+  "tiny": false,
+  "keep_final": false,
+  "precision": "fp32",
+  "split_gpus": true,
+  "gpu": null,
+  "extra": "++trainer.method_args.alpha=3",
+  "steps": [
+    "B",
+    "C",
+    "A"
+  ],
+  "git_commit": "74a5823170f4bb13f5ffd7b859f7e3fc5e5c9735"
+}
